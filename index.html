@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher</title>
+      <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ultimate Theme Switcher</h1>
+        <div class="card">
+            <p>Explore 22 unique themes, including Light, Dark, Neon, Ocean, Forest, Sunset, Cyberpunk, Vintage, High Contrast, Pastel, Monochrome, Retro, Futuristic, Desert, Lavender, Candy, Arctic, Minimal, Coffee, Galaxy, Coral, and Emerald. Select a theme from the dropdown, tap individual theme buttons, or cycle through all themes. Your choice is saved across sessions and respects your device's color scheme preference.</p>
+        </div>
+        <div class="theme-controls">
+            <label for="theme-select" class="theme-label">Choose a Theme:</label>
+            <select id="theme-select" class="theme-dropdown" onchange="setTheme(this.value)">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="neon">Neon</option>
+                <option value="ocean">Ocean</option>
+                <option value="forest">Forest</option>
+                <option value="sunset">Sunset</option>
+                <option value="cyberpunk">Cyberpunk</option>
+                <option value="vintage">Vintage</option>
+                <option value="high-contrast">High Contrast</option>
+                <option value="pastel">Pastel</option>
+                <option value="monochrome">Monochrome</option>
+                <option value="retro">Retro</option>
+                <option value="futuristic">Futuristic</option>
+                <option value="desert">Desert</option>
+                <option value="lavender">Lavender</option>
+                <option value="candy">Candy</option>
+                <option value="arctic">Arctic</option>
+                <option value="minimal">Minimal</option>
+                <option value="coffee">Coffee</option>
+                <option value="galaxy">Galaxy</option>
+                <option value="coral">Coral</option>
+                <option value="emerald">Emerald</option>
+            </select>
+            <div class="theme-selector">
+                <button class="theme-button" onclick="setTheme('light')">Light</button>
+                <button class="theme-button" onclick="setTheme('dark')">Dark</button>
+                <button class="theme-button" onclick="setTheme('neon')">Neon</button>
+                <button class="theme-button" onclick="setTheme('ocean')">Ocean</button>
+                <button class="theme-button" onclick="setTheme('forest')">Forest</button>
+                <button class="theme-button" onclick="setTheme('sunset')">Sunset</button>
+                <button class="theme-button" onclick="setTheme('cyberpunk')">Cyberpunk</button>
+                <button class="theme-button" onclick="setTheme('vintage')">Vintage</button>
+                <button class="theme-button" onclick="setTheme('high-contrast')">High Contrast</button>
+                <button class="theme-button" onclick="setTheme('pastel')">Pastel</button>
+                <button class="theme-button" onclick="setTheme('monochrome')">Monochrome</button>
+                <button class="theme-button" onclick="setTheme('retro')">Retro</button>
+                <button class="theme-button" onclick="setTheme('futuristic')">Futuristic</button>
+                <button class="theme-button" onclick="setTheme('desert')">Desert</button>
+                <button class="theme-button" onclick="setTheme('lavender')">Lavender</button>
+                <button class="theme-button" onclick="setTheme('candy')">Candy</button>
+                <button class="theme-button" onclick="setTheme('arctic')">Arctic</button>
+                <button class="theme-button" onclick="setTheme('minimal')">Minimal</button>
+                <button class="theme-button" onclick="setTheme('coffee')">Coffee</button>
+                <button class="theme-button" onclick="setTheme('galaxy')">Galaxy</button>
+                <button class="theme-button" onclick="setTheme('coral')">Coral</button>
+                <button class="theme-button" onclick="setTheme('emerald')">Emerald</button>
+            </div>
+            <button class="cycle-button" onclick="cycleTheme()">Cycle Theme <i>🔄</i></button>
+        </div>
+    </div>
+    <footer class="footer">
+        <p>Designed by Amit Pandey</p>
+    </footer>
+
+    <script>
+        const themes = [
+            'light', 'dark', 'neon', 'ocean', 'forest', 'sunset', 'cyberpunk', 'vintage',
+            'high-contrast', 'pastel', 'monochrome', 'retro', 'futuristic', 'desert', 'lavender',
+            'candy', 'arctic', 'minimal', 'coffee', 'galaxy', 'coral', 'emerald'
+        ];
+        let currentIndex = 0;
+
+        // Load saved theme or detect system preference
+        let currentTheme = localStorage.getItem('theme');
+        if (!currentTheme) {
+            currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        setTheme(currentTheme);
+
+        // Listen for system theme changes if no user preference is set
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        mediaQuery.addEventListener('change', (e) => {
+            if (!localStorage.getItem('theme')) {
+                setTheme(e.matches ? 'dark' : 'light');
+            }
+        });
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            currentIndex = themes.indexOf(theme);
+            updateDropdown();
+        }
+
+        function cycleTheme() {
+            currentIndex = (currentIndex + 1) % themes.length;
+            setTheme(themes[currentIndex]);
+        }
+
+        function updateDropdown() {
+            const dropdown = document.querySelector('.theme-dropdown');
+            dropdown.value = document.documentElement.getAttribute('data-theme') || 'light';
+        }
+    </script>
+</body>
+</html>
